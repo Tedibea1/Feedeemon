@@ -1,6 +1,6 @@
 // Profils bruts des six premiers personnages de BELIMON (js/game.js, HERO_CLASSES).
 // La correspondance archétype/personnage est à confirmer avant l'intégration finale.
-// Le coefficient du niveau 1 et sa courbe ne sont pas encore fixés.
+// Progression linéaire validée : 0,60 au niveau 1, +0,20 par niveau.
 export const CLASS_PROFILES = Object.freeze(Object.fromEntries([
   ['assassin', 'griffeuse', 20, 30, 10, 110],
   ['guerrier', 'epeiste', 30, 10, 20, 120],
@@ -20,4 +20,13 @@ export function statsForCoefficient(classId, coefficient) {
   ));
   if (!Object.values(stats).every(Number.isSafeInteger)) throw new RangeError('Limite numérique JavaScript');
   return stats;
+}
+
+export function coefficientForLevel(level) {
+  if (!Number.isSafeInteger(level) || level < 1) throw new RangeError('Niveau invalide');
+  return (level + 2) / 5;
+}
+
+export function statsForLevel(classId, level) {
+  return statsForCoefficient(classId, coefficientForLevel(level));
 }
