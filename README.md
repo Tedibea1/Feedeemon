@@ -1,17 +1,9 @@
 # Feedeemon
 
-RPG solo d'exploration 3D et de collection de Feedees, dérivé de BELIMON. Développement indépendant : le dépôt BELIMON reste intact.
+## Assemblage de référence
 
-## Décisions validées
+Carte d'exploration V0.3.1 + BELIMON V16.2, sans illustrations de personnages. Les règles historiques, les rangs, les personnages et les ressources audio sont conservés. Le jeu démarre depuis `index.html` ; le dossier `belimon/` contient le moteur original adapté uniquement pour la liaison, les portraits provisoires et l'isolation des sauvegardes.
 
-- Une illustration permanente par Feedee ; aucune évolution de corpulence ni rang E à S.
-- Progression à partir du niveau 1, sans plafond de jeu prédéfini. Les statistiques sont multipliées par le coefficient `0.60 + 0.20 * (niveau - 1)`, soit `(niveau + 2) / 5`.
-- Six classes : Assassin, Guerrier, Tank, Mage, Sorcière, Soigneuse. Les Feedees d'une même classe au même niveau partagent leurs statistiques ; leur spécial les distingue. Aucun système élémentaire.
-- Réutiliser les combats, la collection, la boutique, l'hôpital et l'audio de BELIMON autant que possible.
-- Capture par orbes ; les PV faibles augmentent les chances. Détails des orbes à définir.
-- FeedeeDex et menu latéral ; accès à la boutique et à l'hôpital dans leurs bâtiments.
-- Exploration : reprendre le prototype validé V0.3.1 (maison, village, laboratoire, transitions, choix de départ, respiration).
+Lancer `python -m http.server 8000` à la racine et ouvrir `http://localhost:8000`, ou héberger le dépôt sur un site statique. Voir [README.txt](README.txt) pour les commandes et [TESTS.txt](TESTS.txt) pour les limites de validation.
 
-## État
-
-Initialisation du dépôt, pas encore une version jouable. La V1 de référence est l'archive originale de BELIMON fournie par le créateur. Les composants seront adaptés progressivement et testés avant fusion avec l'exploration. Les illustrations et les paramètres des captures ne sont pas finalisés. La courbe de niveau est définie dans `src/class-profiles.mjs`.
+Les modules `src/`, `reference/` et `tests/feedee.test.mjs` issus de la préparation précédente sont conservés à titre de référence et ne sont pas utilisés par le jeu assemblé. La nouvelle progression, les orbes et le FeedeeDex ne sont pas encore intégrés : priorité à la validation de l'assemblage classique.
