@@ -31,3 +31,5 @@ body[data-title] :is(.hud,.mapbox,.bottom,#objective,#touch,#fusionMenu,#fusionN
 @media(max-height:460px) and (orientation:landscape){#titleScreen .save-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}#titleScreen .save-card{min-height:130px;padding:8px;gap:5px}#titleScreen .save-card img{width:36px;height:43px}#titleScreen .save-details{min-height:42px;font-size:13px}#titleScreen .save-card h2{font-size:15px}#titleScreen button{min-height:36px;font-size:13px;padding:6px 9px}#titleScreen p{margin-bottom:8px}#titleScreen h1{font-size:23px}}
 
 body[data-title] #game{touch-action:pan-y}
+
+#titleScreen .new-adventure-form{display:grid;gap:12px;margin:12px 0 16px}#titleScreen .profile-field{display:grid;gap:6px;margin:0;font-weight:700}#titleScreen input[type=text]{min-width:0;width:100%;padding:11px 12px;border:1px solid #a9bea4;border-radius:8px;background:#152b23;color:#fff9e6;font:inherit;user-select:text;touch-action:manipulation}#titleScreen .new-adventure-form .title-error:empty{display:none}#titleScreen .new-adventure-form .title-error{margin:0}

@@ -690,9 +690,18 @@
       holder.append(item);
     }
   }
-  function openCreate(){
-    $('partyName').value=nextPartyName();$('playerName').value='';$('createError').hidden=true;
-    STATE.chosenClass='epeiste';renderClassPicker();showScreen('create');$('partyName').focus();
+  let starterProfile=null;
+  function openCreate(profile=null){
+    starterProfile=profile;
+    const integrated=!!profile;
+    $('partyName').value=integrated?profile.label:nextPartyName();$('playerName').value=integrated?profile.pseudo:'';$('createError').hidden=true;
+    $('partyName').closest('.two-inputs').hidden=integrated;
+    $('createScreen').querySelector('.panel-heading h2').textContent=integrated?'Choisis ta première Feedee':'Créer une partie';
+    $('createScreen').querySelector('.panel-heading .overline').textContent=integrated?'LABORATOIRE':'NOUVELLE AVENTURE';
+    $('createScreen').querySelector('.picker-heading h3').textContent=integrated?'Choisis ta partenaire':'Choisis ta première waifu';
+    $('createForm').querySelector('[type=submit]').textContent=integrated?'Choisir cette Feedee':"Commencer l'aventure →";
+    STATE.chosenClass='epeiste';renderClassPicker();showScreen('create');
+    if(integrated)$('classPicker').querySelector('button')?.focus();else $('partyName').focus();
   }
   function createError(msg){$('createError').textContent=msg;$('createError').hidden=false;}
   async function handleCreate(event){
@@ -701,10 +710,18 @@
     if(!label||label.length>36){createError('Le nom de partie doit contenir entre 1 et 36 caractères.');return;}
     if(pseudo.length<2||pseudo.length>22){createError('Le pseudo doit contenir entre 2 et 22 caractères.');return;}
     if(!STATE.storage){createError('Sauvegarde impossible : le stockage du navigateur est indisponible.');return;}
-    const button=$('createForm').querySelector('[type=submit]');button.disabled=true;
-    try{const slot=newSlot(label,pseudo,STATE.chosenClass);await saveSlot(slot);STATE.currentId=slot.id;STATE.activeTab='tour';renderGame();showScreen('play');showToast('Partie créée et sauvegardée !');}
-    catch(e){console.error(e);createError('Impossible de créer la partie. Vérifie le stockage du navigateur.');}
-    finally{button.disabled=false;}
+    const button=$('createForm').querySelector('[type=submit]');if(button.disabled||STATE.actionBusy)return;button.disabled=true;
+    const profile=starterProfile;
+    if(profile)STATE.actionBusy=true;
+    try{
+      if(profile&&STATE.slots.has(profile.id))throw Error('Cette aventure possède déjà une partenaire.');
+      const slot=newSlot(label,pseudo,STATE.chosenClass);
+      if(profile){slot.id=profile.id;if(profile.createdAt){slot.createdAt=profile.createdAt;slot.data.createdAt=profile.createdAt;}}
+      await saveSlot(slot);STATE.currentId=slot.id;STATE.activeTab='tour';
+      if(profile){starterProfile=null;showScreen('menu');showToast('Ta première Feedee te rejoint !');}
+      else{renderGame();showScreen('play');showToast('Partie créée et sauvegardée !');}
+    }catch(e){console.error(e);createError(profile?'Impossible d’enregistrer ta partenaire. Réessaie.':'Impossible de créer la partie. Vérifie le stockage du navigateur.');}
+    finally{button.disabled=false;if(profile)STATE.actionBusy=false;}
   }
   function openTab(name){
     if (!['tour','waifus','bonus','boutique','hopital'].includes(name)) return;
@@ -2576,8 +2593,8 @@
     $('morphOverlay').addEventListener('click',e=>{if(e.target===$('morphOverlay'))closeMorphChooser();});
     $('portraitClose').addEventListener('click',closeLargeHero);
     $('portraitOverlay').addEventListener('click',e=>{if(e.target===$('portraitOverlay'))closeLargeHero();});
-    $('newGameBtn').addEventListener('click',openCreate);
-    $('createBack').addEventListener('click',()=>showScreen('menu'));
+    $('newGameBtn').addEventListener('click',()=>openCreate());
+    $('createBack').addEventListener('click',()=>{if(STATE.actionBusy)return;starterProfile=null;showScreen('menu');});
     $('createForm').addEventListener('submit',handleCreate);
     $('menuBtn').addEventListener('click',()=>showScreen('menu'));
     $('manualSaveBtn').addEventListener('click',manualSave);
@@ -2631,13 +2648,16 @@
   window.FeedeemonBridge = Object.freeze({
     status(){const slot=STATE.slots.get(STATE.currentId);return {ready:!!STATE.storage, id:slot?.id||null, starter:slot?.data.waifus[0]?.classId||null, screen:STATE.screen, floor:slot?.data.tower.floor||null, room:slot?.data.tower.room||null, event:slot?.data.tower.event?.state||null, busy:!!(STATE.actionBusy||STATE.shopBusy||STATE.feedBusy||STATE.autoTowerBusy||STATE.liveTickBusy||STATE.healBusy||STATE.enemyThinking), tab:STATE.activeTab};},
     saves(){return listSlots().map(slot=>{const hero=slot.data.waifus.find(w=>w.id===slot.data.activeWaifuId)||slot.data.waifus[0];return {id:slot.id,label:slot.label,pseudo:slot.data.profile.pseudo,starterId:slot.data.waifus[0]?.classId||null,heroName:heroName(hero),rank:hero?.rank||'E',count:slot.data.waifus.length,floor:slot.data.tower.floor,event:slot.data.tower.event?.state||null,updatedAt:slot.updatedAt};});},
-    reset(){if(!STATE.storage)return false;STATE.currentId=null;STATE.turnClock=null;showScreen('menu');return true;},
+    reset(){if(!STATE.storage)return false;starterProfile=null;STATE.currentId=null;STATE.turnClock=null;showScreen('menu');return true;},
     async deleteSave(id){if(!STATE.slots.has(id))throw Error('Partie introuvable');await removeSlot(id);if(STATE.currentId===id)STATE.currentId=null;renderSaveList();},
     audio(patch){if(patch){const result=AUDIO.update(patch);paintAudioSettings();return result;}return AUDIO.getSettings();},
     restore(id){if(!STATE.storage||!STATE.slots.has(id))return false;loadGame(id);showScreen('menu');return true;},
-    create(){if(!STATE.storage)return false;openCreate();return true;},
+    create(profile){if(!STATE.storage||STATE.actionBusy||!profile||typeof profile.id!=='string'||!profile.id.startsWith('draft-')||profile.id.length>90||STATE.slots.has(profile.id))return false;
+      const label=safeText(profile.label),pseudo=safeText(profile.pseudo);
+      if(!label||label.length>36||pseudo.length<2||pseudo.length>22)return false;
+      openCreate({id:profile.id,label,pseudo,createdAt:typeof profile.createdAt==='string'?profile.createdAt:null});return true;},
     async open(tab, advance=false){const slot=STATE.slots.get(STATE.currentId);if(!slot)return false;showScreen('play');renderGame();openTab(tab);if(advance&&slot.data.tower.room==='rest')await advanceInTower();return true;},
-    close(){const state=this.status();if(state.busy||['fighting','awaiting_switch'].includes(state.event))return false;showScreen('menu');return true;},
+    close(){const state=this.status();if(state.busy||['fighting','awaiting_switch'].includes(state.event))return false;starterProfile=null;showScreen('menu');return true;},
     unlock(){AUDIO.unlock();}
   });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});
