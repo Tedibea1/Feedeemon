@@ -1,4 +1,4 @@
-body[data-title] :is(.hud,.mapbox,.bottom,#objective,#touch,#fusionMenu,#fusionNav,#doorhint,#interact){display:none!important}
+body[data-title] :is(.hud,.mapbox,.bottom,#objective,#touch,#doorhint,#interact){display:none!important}
 #homeReturn{pointer-events:auto;font-size:12px;padding:10px}
 #titleScreen{position:fixed;inset:0;z-index:20;overflow:auto;touch-action:pan-y;color:#fff9e6;display:flex;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(100deg,#15291ded,#15291d80 60%,#15291d38)}
 #titleScreen .title-layout{width:min(1120px,100%);margin:auto;min-width:0}

@@ -1,9 +1,7 @@
-# Feedeemon
+# Feedeemon — Exploration
 
-## Assemblage de référence
+Base autonome : accueil, création de profil, sauvegardes locales indépendantes, déplacement 3D, maison, village, laboratoire, dialogue du scientifique, transitions, minicarte, clavier, tactile et manette. Les herbes hautes ne déclenchent encore aucun combat. Aucun moteur de combat, collection, progression de tour ou personnage à recruter n'est chargé.
 
-Carte d'exploration V0.3.1 + BELIMON V16.2, sans illustrations de personnages. Les règles historiques, les rangs, les personnages et les ressources audio sont conservés. Le jeu démarre depuis `index.html` ; le dossier `belimon/` contient le moteur original adapté uniquement pour la liaison, les portraits provisoires et l'isolation des sauvegardes.
+Lancer via GitHub Pages ou `python -m http.server 8000`. Les anciennes données de combat restent intactes dans le navigateur ; les métadonnées d'exploration existantes sont copiées vers `feedeemon.exploration.v2` au premier lancement. Un ancien profil incomplet doit être complété à la reprise. Les réglages audio seront réintroduits ultérieurement.
 
-Lancer `python -m http.server 8000` à la racine et ouvrir `http://localhost:8000`, ou héberger le dépôt sur un site statique. Voir [README.txt](README.txt) pour les commandes et [TESTS.txt](TESTS.txt) pour les limites de validation.
-
-Les modules `src/`, `reference/` et `tests/feedee.test.mjs` issus de la préparation précédente sont conservés à titre de référence et ne sont pas utilisés par le jeu assemblé. La nouvelle progression, les orbes et le FeedeeDex ne sont pas encore intégrés : priorité à la validation de l'assemblage classique.
+L'ancien assemblage est conservé dans la branche `archive-assemblage-belimon`.
