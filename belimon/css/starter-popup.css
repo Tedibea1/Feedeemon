@@ -1,0 +1,22 @@
+
+/* Exclusivement le panneau de laboratoire intégré. Les autres écrans sont inchangés. */
+html.starter-popup,html.starter-popup body{background:transparent!important;min-height:100%;margin:0;scroll-behavior:auto}
+html.starter-popup body::before,html.starter-popup body::after,html.starter-popup::before,html.starter-popup::after{display:none!important;content:none!important}
+html.starter-popup body > :not(#app),html.starter-popup #app > :not(main),html.starter-popup #app > main > :not(#createScreen){display:none!important}
+html.starter-popup #app.shell{max-width:none;min-height:100vh;min-height:100dvh;margin:0;padding:16px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+html.starter-popup #app > main{width:100%;max-width:760px;min-width:0;margin:0;padding:0}
+html.starter-popup #createScreen{width:100%;max-width:none;margin:0}
+html.starter-popup #createScreen:not([hidden]){animation:none}
+html.starter-popup .creation-panel{padding:clamp(12px,2.4vw,22px);box-shadow:0 12px 40px #070d16b0}
+html.starter-popup .creation-panel .panel-heading{margin-bottom:10px;gap:8px}
+html.starter-popup .creation-panel .panel-heading h2{font-size:clamp(19px,3vw,27px);margin-top:4px}
+html.starter-popup .picker-heading{margin:12px 0 9px}
+html.starter-popup .picker-heading h3{font-size:15px}
+html.starter-popup .class-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+html.starter-popup .class-option{padding:6px;min-width:0}
+html.starter-popup .class-option img{height:clamp(76px,15vh,128px);width:100%;object-fit:contain}
+html.starter-popup .class-option strong{font-size:clamp(11px,1.8vw,14px);line-height:1.2;overflow-wrap:anywhere}
+html.starter-popup .class-option small{font-size:11px}
+html.starter-popup .create-submit{margin-top:12px}
+@media(max-width:480px){html.starter-popup #app.shell{padding:8px}html.starter-popup .creation-panel{padding:12px}html.starter-popup .class-picker{gap:5px}html.starter-popup .class-option{padding:4px}html.starter-popup .class-option img{height:clamp(65px,12vh,100px)}html.starter-popup .class-option .chosen-mark{width:18px;height:18px;top:7px;right:6px;font-size:12px}html.starter-popup .panel-heading .btn{padding:8px;font-size:12px}html.starter-popup .picker-heading p{font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){html.starter-popup #app.shell{padding:8px}html.starter-popup .creation-panel{padding:12px}html.starter-popup .class-option img{height:58px}html.starter-popup .class-option strong{margin-top:3px}html.starter-popup .picker-heading{margin:6px 0}html.starter-popup .create-submit{margin-top:8px}}
