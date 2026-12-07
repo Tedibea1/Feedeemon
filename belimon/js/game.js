@@ -2630,6 +2630,10 @@
   // Feedeemon : interface de liaison, aucune règle de combat modifiée.
   window.FeedeemonBridge = Object.freeze({
     status(){const slot=STATE.slots.get(STATE.currentId);return {ready:!!STATE.storage, id:slot?.id||null, starter:slot?.data.waifus[0]?.classId||null, screen:STATE.screen, floor:slot?.data.tower.floor||null, room:slot?.data.tower.room||null, event:slot?.data.tower.event?.state||null, busy:!!(STATE.actionBusy||STATE.shopBusy||STATE.feedBusy||STATE.autoTowerBusy||STATE.liveTickBusy||STATE.healBusy||STATE.enemyThinking), tab:STATE.activeTab};},
+    saves(){return listSlots().map(slot=>{const hero=slot.data.waifus.find(w=>w.id===slot.data.activeWaifuId)||slot.data.waifus[0];return {id:slot.id,label:slot.label,pseudo:slot.data.profile.pseudo,starterId:slot.data.waifus[0]?.classId||null,heroName:heroName(hero),rank:hero?.rank||'E',count:slot.data.waifus.length,floor:slot.data.tower.floor,event:slot.data.tower.event?.state||null,updatedAt:slot.updatedAt};});},
+    reset(){if(!STATE.storage)return false;STATE.currentId=null;STATE.turnClock=null;showScreen('menu');return true;},
+    async deleteSave(id){if(!STATE.slots.has(id))throw Error('Partie introuvable');await removeSlot(id);if(STATE.currentId===id)STATE.currentId=null;renderSaveList();},
+    audio(patch){if(patch){const result=AUDIO.update(patch);paintAudioSettings();return result;}return AUDIO.getSettings();},
     restore(id){if(!STATE.storage||!STATE.slots.has(id))return false;loadGame(id);showScreen('menu');return true;},
     create(){if(!STATE.storage)return false;openCreate();return true;},
     async open(tab, advance=false){const slot=STATE.slots.get(STATE.currentId);if(!slot)return false;showScreen('play');renderGame();openTab(tab);if(advance&&slot.data.tower.room==='rest')await advanceInTower();return true;},
