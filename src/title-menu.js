@@ -7,7 +7,7 @@ window.createFeedeemonTitle=function({preview,enter,position,clearInput,leave}){
  try{const raw=localStorage.getItem(KEY);const p=JSON.parse(raw||localStorage.getItem('feedeemon.exploration.v1')||'{}');
  if(p&&typeof p==='object'&&!Array.isArray(p)){let n=0;for(const [id,m] of Object.entries(p)){if(!m||typeof m!=='object')continue;n++;const {draft,...rest}=m;meta[id]={...rest,label:typeof m.label==='string'&&m.label.trim()?m.label:'Voyage '+n,pseudo:typeof m.pseudo==='string'?m.pseudo:''};}}
  if(raw===null)localStorage.setItem(KEY,JSON.stringify(meta));}catch(_){}
- const startPos={map:'bedroom',x:4.1,z:4.4,dir:0},labels={bedroom:'Ta chambre',living:'Ta maison',village:'Val des Échos',lab:'Laboratoire'};
+ const startPos={map:'bedroom',x:4.1,z:4.4,dir:0},labels={bedroom:'Ta chambre',living:'Ta maison',village:'Val des Échos',lab:'Laboratoire',hospital:'Hôpital',shop:'Boutique'};
  const byId=id=>Object.hasOwn(meta,id)?meta[id]:null;
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(meta));return true;}catch(_){return false;}}
  function clock(){const n=performance.now();if(activeId&&!page&&!document.hidden)elapsed+=Math.min(10,Math.max(0,(n-stamp)/1000));stamp=n;}

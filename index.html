@@ -2,7 +2,7 @@
 
 [hidden]{display:none!important}#objective{position:absolute;right:18px;top:160px;width:210px;padding:12px 15px;background:#20382eeb;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 6px 24px #172e2635;pointer-events:none}#objective small{display:block;color:#b9d6a5;font-size:10px;font-weight:800;letter-spacing:1.7px;margin-bottom:4px}#objective strong{font-size:14px;line-height:1.3;display:block}#doorhint{position:absolute;pointer-events:none;transform:translate(-50%,-100%);background:#243c32eb;border:1px solid #e6e9c380;padding:5px 10px;border-radius:8px;font-size:12px;white-space:nowrap}#fade{position:absolute;inset:0;background:#111b20;opacity:0;pointer-events:none;transition:opacity .15s;z-index:10}#fade.on{opacity:1}#interact{position:absolute;bottom:80px;right:25px;z-index:4;box-shadow:0 4px 12px #172e2670}#story{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;padding:clamp(12px,4vw,36px);background:#172a2960;touch-action:pan-y}#storypanel{width:min(880px,100%);background:#1d3431f7;border:1px solid #b9d6a580;border-radius:18px;padding:clamp(15px,3vw,26px);box-shadow:0 15px 65px #0e242bb0;max-height:92%;overflow:auto}#storypanel h2{margin:0 0 12px;color:#e8e6c6;font-size:clamp(20px,4vw,30px)}#storypanel p{line-height:1.55;margin:10px 0 20px}#storypanel .speaker{color:#a7d6c6;font-weight:800;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}#storypanel .actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}#storypanel button.secondary{background:#3a5750;color:#e7ecd9}#storypanel button:focus-visible,#storypanel button.selected{outline:3px solid #e8c67b;outline-offset:3px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px}.choice{background:#2b4942;color:#f5f0d7;border:1px solid #769a8d;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px;gap:7px}.choice .portrait{display:grid;place-items:center;width:100%;height:100px;border-radius:10px;background:linear-gradient(145deg,#a4c6a9,#567e76);font-size:48px;color:#f7ecd5}.choice:nth-child(2) .portrait{background:linear-gradient(145deg,#c8afc9,#766b9f)}.choice:nth-child(3) .portrait{background:linear-gradient(145deg,#dcc79b,#a77868)}.choice small{font-weight:500;opacity:.85}#storypanel .note{font-size:12px;color:#bbccc1;margin:0 0 10px}@media(max-width:600px){#objective{right:10px;top:108px;width:155px;padding:8px 10px}#objective strong{font-size:12px}#story{align-items:center;padding:10px}#storypanel{padding:14px}.choices{gap:6px}.choice{padding:8px 4px;font-size:13px}.choice .portrait{height:65px;font-size:30px}.choice small{font-size:11px}#interact{bottom:80px;right:14px}}
 
-</style></head><body data-title="home"><main id="game" aria-label="Monde exploratoire"><div id="view"><canvas id="fallback"></canvas></div><header class="hud"><div class="brand"><div class="eyebrow">FEEDEEMON / EXPLORATION</div><strong>Val des Échos</strong><span id="zone">Ta chambre</span></div><button id="help" title="Commandes" aria-label="Commandes">?</button><button id="homeReturn" aria-label="Retour à l’accueil">Accueil</button></header><aside id="objective"><small>OBJECTIF</small><strong id="goal">Sors de chez toi</strong></aside><aside class="mapbox"><canvas id="minimap" width="160" height="120" aria-label="Minicarte"></canvas><div><span class="dot"></span> Vous <span id="coords"></span></div></aside><div class="bottom"><div id="status">Clavier · ZQSD / flèches</div><span id="engine">Rendu local</span></div><div id="touch" aria-label="Joystick tactile"><div id="stick"><div id="knob"></div></div></div><div id="doorhint" hidden></div><div id="fade"></div><button id="interact" hidden>Parler</button><section id="story" hidden role="dialog" aria-modal="true" aria-label="Dialogue"><div id="storypanel"></div></section><dialog id="modal"><h2>Exploration</h2><p>Explore ta maison, le village et le laboratoire. Marche sur les seuils pour changer de carte. E ou A (manette) pour parler. Les chemins et les herbes hautes sont librement accessibles.</p><p><b>Clavier :</b> ZQSD, WASD ou flèches.<br><b>Tactile :</b> joystick virtuel.<br><b>Manette :</b> stick gauche ou croix directionnelle.</p><p>Le personnage reste au centre jusqu'aux limites de la carte.</p><button id="close">Reprendre</button></dialog></main><script src="src/title-menu.js"></script><script>
+</style></head><body data-title="home"><main id="game" aria-label="Monde exploratoire"><div id="view"><canvas id="fallback"></canvas></div><header class="hud"><div class="brand"><div class="eyebrow">FEEDEEMON / EXPLORATION</div><strong>Val des Échos</strong><span id="zone">Ta chambre</span></div><button id="help" title="Commandes" aria-label="Commandes">?</button><button id="homeReturn" aria-label="Retour à l’accueil">Accueil</button></header><aside id="objective"><small>OBJECTIF</small><strong id="goal">Sors de chez toi</strong></aside><aside class="mapbox"><canvas id="minimap" width="160" height="120" aria-label="Minicarte"></canvas><div><span class="dot"></span> Vous <span id="coords"></span></div></aside><div class="bottom"><div id="status">Clavier · ZQSD / flèches</div><span id="engine">Rendu local</span></div><div id="touch" aria-label="Joystick tactile"><div id="stick"><div id="knob"></div></div></div><div id="doorhint" hidden></div><div id="fade"></div><button id="interact" hidden>Parler</button><section id="story" hidden role="dialog" aria-modal="true" aria-label="Dialogue"><div id="storypanel"></div></section><dialog id="modal"><h2>Exploration</h2><p>Explore ta maison, le village, le laboratoire, l’hôpital et la boutique. Marche sur les seuils pour changer de carte. E ou A (manette) pour parler. Les chemins et les herbes hautes sont librement accessibles.</p><p><b>Clavier :</b> ZQSD, WASD ou flèches.<br><b>Tactile :</b> joystick virtuel.<br><b>Manette :</b> stick gauche ou croix directionnelle.</p><p>Le personnage reste au centre jusqu'aux limites de la carte.</p><button id="close">Reprendre</button></dialog></main><script src="src/title-menu.js"></script><script>
 
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -159,7 +159,68 @@ r=room('lab','Laboratoire',17,12,'tile','#dce9e8');({box,ground,mat,windowAt,pla
 box(8.5,4.1,4.5,1.55,1.0,['#edf1ee','#a8bec3','#819ca6'],0,true);for(let i=0;i<3;i++){let x=7+i*1.5;box(x,4.1,.8,.72,.12,['#73b3b7','#528b97','#477a85'],1);box(x,4.1,.42,.42,.37,['#d7f0e2','#91d1c5','#6ca9b4'],1.12);}
 // Scientist: dynamic idle geometry, separate from static room geometry.
 r.map.npcs=(t)=>{let scientist=World.player(8.5,2.7,0,0,.5+.5*Math.sin(t*2*Math.PI/4100+1.9));scientist.forEach(f=>{let colors={'#5c8798':'#f3f5ef','#4c778c':'#dce5e1','#3e6578':'#b9cccd','#557d91':'#f3f5ef','#426579':'#dce5e1','#345467':'#b9cccd'};f.c=colors[f.c]||f.c;});return scientist;};r.map.obstacles.push({x:8.5,z:2.7,w:.85,d:.65});mat(8.5,7.1,4.0,2.7,'#8ebcc0');plant(1.2,10.4);plant(15.8,10.4);door(8.5,11.45,'village',{x:31,z:23.1},0);
-rooms.village={...World,id:'village',name:'Val des Échos',portals:[{x:12,z:16.25,w:1.6,d:.6,to:'living',spawn:{x:7.5,z:9.25},dir:Math.PI},{x:31,z:22.25,w:1.6,d:.6,to:'lab',spawn:{x:8.5,z:10.2},dir:Math.PI}]};return rooms;})();
+// Hôpital : petit centre de soins, mobilier statique et personnel d'accueil.
+r=room('hospital','Hôpital',15,11,'tile','#f0e2e1');({box,ground,mat,windowAt,plant,shelf,door}=r);
+windowAt(3.1);windowAt(11.9);
+// Enseigne de soin sur le mur du fond.
+box(7.5,.30,2.4,.11,1.30,'#d58a94',1.22);box(7.5,.38,.28,.05,.85,'#fff5ee',1.43);box(7.5,.40,.85,.05,.28,'#fff5ee',1.715);
+function hospitalBed(x,z){
+ box(x,z,1.55,2.65,.42,['#c8d6d7','#9eb3b7','#829da5'],0,true);
+ box(x,z,1.47,2.50,.24,['#fffdf5','#e7e8e1','#d2dbd8'],.42);
+ box(x,z+.30,1.48,1.72,.13,['#a7d6c9','#84b9b2','#6fa4a2'],.66);
+ box(x,z-.83,1.18,.54,.17,'#fff9ee',.66);
+ box(x,z-1.28,1.57,.14,.95,['#e2eeee','#b7ccd0','#99b2b9']);
+ box(x,z+1.28,1.57,.10,.65,['#e2eeee','#b7ccd0','#99b2b9']);
+ box(x+1.18,z-.77,.51,.55,.72,['#f2eee5','#c6d4d0','#a4b9b6'],0,true);
+ box(x+1.18,z-.77,.38,.30,.32,['#384f5c','#567a83','#405f69'],.72);
+ box(x+1.18,z-.59,.29,.04,.20,'#82c9be',.79);
+}
+hospitalBed(2.0,2.8);hospitalBed(11.8,2.8);
+// Comptoir et terminal de réception.
+box(7.5,4.0,4.0,1.15,.98,['#f4f4ed','#dca4a7','#b98189'],0,true);
+box(7.5,4.0,4.15,1.27,.13,['#fffaf3','#e5e0dc','#c7bcb8'],.98);
+box(8.65,3.8,.82,.16,.53,['#425968','#354e5b','#344753'],1.11);
+box(8.65,3.90,.69,.04,.37,'#a1cfcb',1.20);
+box(6.6,4.12,.52,.36,.065,'#f8f6df',1.11);
+// Sièges et table d'attente.
+for(let x of [1.5,2.48,3.46]){box(x,7.0,.90,.72,.48,['#e6b5b6','#c78f99','#aa7480'],0,true);box(x,6.70,.90,.14,.57,'#c78f99',.48);}
+box(2.5,8.35,1.65,.75,.53,['#e2ded1','#c4bcb0','#9e9c92'],0,true);
+box(2.5,8.35,.49,.30,.035,'#92b9b8',.53);
+plant(13.55,9.5);plant(1.0,9.65);
+mat(7.5,8.25,3.2,2.15,'#d89da6');
+door(7.5,10.45,'village',{x:12,z:32.3},0);
+function serviceNPC(map,x,z,colors){map.npcs=t=>World.player(x,z,0,0,.5+.5*Math.sin(t*2*Math.PI/4100)).map(f=>({...f,c:colors[f.c]||f.c}));map.obstacles.push({x,z,w:.85,d:.65});}
+const nurseColors={'#5c8798':'#f9eee8','#4c778c':'#ebc8cd','#3e6578':'#bf8999','#557d91':'#f9eee8','#426579':'#ebc8cd','#345467':'#bf8999'};
+serviceNPC(r.map,7.5,2.65,nurseColors);
+// Boutique : épicerie de village, rayons, étals et caisse.
+r=room('shop','Boutique',15,11,'wood','#e5cead');({box,ground,mat,windowAt,plant,shelf,door}=r);
+windowAt(4);windowAt(10);
+shelf(2.0,1.0,2.8);shelf(5.2,1.0,2.8);shelf(12.4,1.0,2.8);
+function produceTable(x,z,colors){
+ box(x,z,2.05,1.25,.78,['#c89962','#a87948','#845e3c'],0,true);
+ box(x,z,2.16,1.36,.10,['#e2ba80','#ba8f5c','#997047'],.78);
+ for(const dz of [-.61,.61])box(x,z+dz,2.16,.08,.23,'#a97a4e',.88);
+ for(const dx of [-1.04,1.04])box(x+dx,z,.08,1.36,.23,'#a97a4e',.88);
+ for(let row=0;row<3;row++)for(let col=0;col<6;col++){
+  const xx=x-.83+col*.33,zz=z-.40+row*.40,c=colors[(row+col)%colors.length];
+  box(xx,zz,.25,.27,.25,c,.90);
+  box(xx,zz,.09,.09,.04,'#63874d',1.15);
+ }
+}
+produceTable(3.0,4.15,[['#ed9971','#cd634b','#b4503e'],['#e78d62','#c95640','#b94d39']]);
+produceTable(3.0,7.05,[['#91b86b','#609d57','#467b43'],['#b2c879','#7ba24e','#638540']]);
+produceTable(11.95,6.75,[['#f5cb70','#e9a74b','#c7803e'],['#efd085','#dcb757','#b59042']]);
+// Comptoir de caisse, marchand et sacs.
+box(10.3,3.55,3.65,1.10,.96,['#d8b27f','#ac7e50','#86603e'],0,true);
+box(10.3,3.55,3.83,1.22,.13,['#ebca91','#c99c62','#aa7f51'],.96);
+box(11.30,3.45,.65,.45,.26,['#647f78','#45645c','#3d514d'],1.09);
+box(11.30,3.37,.55,.10,.32,['#486960','#385851','#2d4942'],1.35);
+box(11.30,3.44,.45,.04,.22,'#bbd6a2',1.40);
+for(let x of [12.4,13.3]){box(x,8.75,.65,.65,.70,['#d9c198','#bda37d','#a18b68'],0,true);box(x,8.75,.32,.32,.14,'#e1cfad',.70);}
+plant(1.0,9.6);mat(7.5,8.5,3.2,2.1,'#b87750');
+door(7.5,10.45,'village',{x:30,z:33.7},0);
+serviceNPC(r.map,10.3,2.25,{'#5c8798':'#b38b57','#4c778c':'#957044','#3e6578':'#755938','#557d91':'#d7c098','#426579':'#ad8b60','#345467':'#8a6e4a'});
+rooms.village={...World,id:'village',name:'Val des Échos',portals:[{x:12,z:16.25,w:1.6,d:.6,to:'living',spawn:{x:7.5,z:9.25},dir:Math.PI},{x:31,z:22.25,w:1.6,d:.6,to:'lab',spawn:{x:8.5,z:10.2},dir:Math.PI},{x:12,z:31.25,w:1.6,d:.6,to:'hospital',spawn:{x:7.5,z:9.25},dir:Math.PI},{x:30,z:32.62,w:1.55,d:.60,to:'shop',spawn:{x:7.5,z:9.25},dir:Math.PI}]};return rooms;})();
 
 </script><script>
 window.Input=(()=>{let keys=new Set(),mode=matchMedia('(pointer:coarse)').matches?'touch':'keyboard',touch={x:0,z:0},id=null;const stick=document.querySelector('#stick'),knob=document.querySelector('#knob');const status=document.querySelector('#status');function setMode(m){mode=m;document.body.dataset.input=m;status.textContent={keyboard:'Clavier · ZQSD / flèches',touch:'Tactile · joystick',gamepad:'Manette · stick / croix'}[m];}setMode(mode);
@@ -185,16 +246,17 @@ function activate(T){if(!T||three)return;let renderer;try{renderer=new T.WebGLRe
 let changing=false,storyOpen=false,padPrev=[];
 
 const story=document.querySelector('#story'),panel=document.querySelector('#storypanel'),interact=document.querySelector('#interact'),goal=document.querySelector('#goal'),hint=document.querySelector('#doorhint');
-function objective(){goal.textContent=W.id==='bedroom'?'Descends au salon':W.id==='living'?'Sors de chez toi':W.id==='lab'?'Parle au scientifique':'Explore le Val des Échos';}
+function objective(){goal.textContent=W.id==='bedroom'?'Descends au salon':W.id==='living'?'Sors de chez toi':W.id==='lab'?'Parle au scientifique':W.id==='hospital'?'Parle à l’accueil':W.id==='shop'?'Parle au marchand':'Explore le Val des Échos';}
 function change(p){if(changing)return;changing=true;Input.clear();document.querySelector('#fade').classList.add('on');setTimeout(()=>{W=Maps[p.to];Object.assign(player,p.spawn);dir=p.dir;walk=0;cache();if(three)three.rebuild();resize();objective();titleMenu.save();document.querySelector('#fade').classList.remove('on');setTimeout(()=>{changing=false;Input.clear();},170);},160);}
 function checkPortals(){for(const p of W.portals){if(Math.abs(player.x-p.x)<p.w/2&&Math.abs(player.z-p.z)<p.d/2){change(p);break;}}}
-function nearScientist(){return W.id==='lab'&&Math.abs(player.x-8.5)<3.1&&player.z>4.9&&player.z<7.6;}
-function closeStory(){storyOpen=false;story.hidden=true;Input.clear();interact.hidden=!nearScientist();if(!interact.hidden)interact.focus({preventScroll:true});}
-function talk(){if(titleMenu.active||!nearScientist()||changing||paused||storyOpen)return;storyOpen=true;story.hidden=false;Input.clear();panel.innerHTML='<div class="speaker">Scientifique</div><h2>Bienvenue au laboratoire</h2><p>Bienvenue, jeune aventurier ! Tu peux explorer librement le Val des Échos.</p><div class="actions"><button type="button" data-act="close">Fermer</button></div>';panel.querySelector('button').focus({preventScroll:true});}
+const localServices={lab:{x:8.5,reach:3.1,minZ:4.9,maxZ:7.6,speaker:'Scientifique',title:'Bienvenue au laboratoire',text:'Bienvenue, jeune aventurier ! Tu peux explorer librement le Val des Échos.'},hospital:{x:7.5,reach:2.5,minZ:4.95,maxZ:7.0,speaker:'Personnel soignant',title:'Bienvenue au centre de soins',text:'Nous sommes là pour accueillir les aventuriers. Les soins seront disponibles prochainement.'},shop:{x:10.3,reach:2.3,minZ:4.42,maxZ:5.9,speaker:'Marchand',title:'Bienvenue à la boutique',text:'Fais le tour de nos rayons ! Les achats seront disponibles prochainement.'}};
+function nearbyService(){const s=localServices[W.id];return s&&Math.abs(player.x-s.x)<s.reach&&player.z>s.minZ&&player.z<s.maxZ?s:null;}
+function closeStory(){storyOpen=false;story.hidden=true;Input.clear();interact.hidden=!nearbyService();if(!interact.hidden)interact.focus({preventScroll:true});}
+function talk(){const s=nearbyService();if(titleMenu.active||!s||changing||paused||storyOpen)return;storyOpen=true;story.hidden=false;Input.clear();panel.innerHTML='<div class="speaker">'+s.speaker+'</div><h2>'+s.title+'</h2><p>'+s.text+'</p><div class="actions"><button type="button" data-act="close">Fermer</button></div>';panel.querySelector('button').focus({preventScroll:true});}
 panel.addEventListener('click',e=>{if(e.target.closest('[data-act="close"]'))closeStory();});
 interact.onclick=talk;
 window.addEventListener('keydown',e=>{if(e.repeat||titleMenu.active)return;if(storyOpen){if(['Escape','KeyX','KeyE','Space'].includes(e.code)){e.preventDefault();closeStory();}}else if(e.code==='KeyE'&&!paused){e.preventDefault();talk();}});
-function updateStory(t){if(titleMenu.tick(t)){interact.hidden=true;hint.hidden=true;return;}interact.hidden=storyOpen||changing||!nearScientist();if(!storyOpen&&!changing){let p=W.portals.find(p=>Math.hypot(player.x-p.x,player.z-p.z)<2.6);if(p){let q=project([p.x,.3,p.z]);hint.hidden=false;hint.style.left=q[0]+'px';hint.style.top=q[1]+'px';hint.textContent='→ '+(W.id==='village'&&p.to==='living'?'Ta maison':Maps[p.to].name);}else hint.hidden=true;}else hint.hidden=true;
+function updateStory(t){if(titleMenu.tick(t)){interact.hidden=true;hint.hidden=true;return;}interact.hidden=storyOpen||changing||!nearbyService();if(!storyOpen&&!changing){let p=W.portals.find(p=>Math.hypot(player.x-p.x,player.z-p.z)<2.6);if(p){let q=project([p.x,.3,p.z]);hint.hidden=false;hint.style.left=q[0]+'px';hint.style.top=q[1]+'px';hint.textContent='→ '+(W.id==='village'&&p.to==='living'?'Ta maison':Maps[p.to].name);}else hint.hidden=true;}else hint.hidden=true;
 const p=Array.from(navigator.getGamepads?.()||[]).find(Boolean);if(!p){padPrev=[];return;}const bs=p.buttons.map(b=>b.pressed),edge=i=>bs[i]&&!padPrev[i];if(storyOpen){if(edge(0)||edge(1))closeStory();}else if(edge(0))talk();padPrev=bs;}
 function setExplorationPosition(p){const target=Maps[p?.map];if(!target||!Number.isFinite(p.x)||!Number.isFinite(p.z)||target.blocked(p.x,p.z)){p={map:'bedroom',x:4.1,z:4.4,dir:0};}W=Maps[p.map];Object.assign(player,{x:p.x,z:p.z});dir=Number.isFinite(p.dir)?p.dir:0;walk=0;cache();if(three)three.rebuild();resize();objective();}
 function enterAdventure(p){paused=false;changing=false;storyOpen=false;story.hidden=true;setExplorationPosition(p);Input.clear();}
