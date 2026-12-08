@@ -277,8 +277,14 @@ const story=document.querySelector('#story'),panel=document.querySelector('#stor
 function objective(){goal.textContent=W.id==='bedroom'?'Descends au salon':W.id==='living'?'Sors de chez toi':W.id==='lab'?'Parle au scientifique':W.id==='hospital'?'Parle à l’accueil':W.id==='shop'?'Parle au marchand':'Explore le Val des Échos';}
 function change(p){if(changing)return;changing=true;Input.clear();document.querySelector('#fade').classList.add('on');setTimeout(()=>{W=Maps[p.to];Object.assign(player,p.spawn);dir=p.dir;walk=0;cache();if(three)three.rebuild();resize();objective();titleMenu.save();document.querySelector('#fade').classList.remove('on');setTimeout(()=>{changing=false;Input.clear();},170);},160);}
 function checkPortals(){for(const p of W.portals){if(Math.abs(player.x-p.x)<p.w/2&&Math.abs(player.z-p.z)<p.d/2){change(p);break;}}}
-const localServices={lab:{x:8.5,reach:3.1,minZ:4.9,maxZ:7.6,speaker:'Scientifique',title:'Bienvenue au laboratoire',text:'Bienvenue, jeune aventurier ! Tu peux explorer librement le Val des Échos.'},hospital:{x:7.5,reach:2.5,minZ:4.95,maxZ:7.0,speaker:'Personnel soignant',title:'Bienvenue au centre de soins',text:'Nous sommes là pour accueillir les aventuriers. Les soins seront disponibles prochainement.'},shop:{x:10.3,reach:1.35,minZ:4.10,maxZ:5.28,speaker:'Marchand',title:'Bienvenue à la boutique',text:'Fais le tour de nos rayons ! Les achats seront disponibles prochainement.'}};
-function nearbyService(){const s=localServices[W.id];return s&&Math.abs(player.x-s.x)<s.reach&&player.z>s.minZ&&player.z<s.maxZ?s:null;}
+const localServices={lab:{x:8.5,npcZ:2.7,counterFront:4.875,speaker:'Scientifique',title:'Bienvenue au laboratoire',text:'Bienvenue, jeune aventurier ! Tu peux explorer librement le Val des Échos.'},hospital:{x:7.5,npcZ:2.65,counterFront:4.575,speaker:'Personnel soignant',title:'Bienvenue au centre de soins',text:'Nous sommes là pour accueillir les aventuriers. Les soins seront disponibles prochainement.'},shop:{x:10.3,npcZ:2.25,counterFront:4.10,speaker:'Marchand',title:'Bienvenue à la boutique',text:'Fais le tour de nos rayons ! Les achats seront disponibles prochainement.'}};
+// Sept colonnes de 0,8 unité, autour du PNJ, et trois rangées libres devant le comptoir.
+ // Le comptoir ne consomme pas la profondeur de dialogue : aucun espace mort au contact du meuble.
+const interactionTile=.8;
+function nearbyService(){const s=localServices[W.id];if(!s)return null;
+ const halfWidth=3.5*interactionTile,nearZ=s.npcZ-interactionTile/2,farZ=s.counterFront+3*interactionTile;
+ return Math.abs(player.x-s.x)<=halfWidth&&player.z>=nearZ&&player.z<=farZ?s:null;
+}
 function closeStory(){storyOpen=false;story.hidden=true;Input.clear();interact.hidden=!nearbyService();if(!interact.hidden)interact.focus({preventScroll:true});}
 function talk(){const s=nearbyService();if(titleMenu.active||!s||changing||paused||storyOpen)return;storyOpen=true;story.hidden=false;Input.clear();panel.innerHTML='<div class="speaker">'+s.speaker+'</div><h2>'+s.title+'</h2><p>'+s.text+'</p><div class="actions"><button type="button" data-act="close">Fermer</button></div>';panel.querySelector('button').focus({preventScroll:true});}
 panel.addEventListener('click',e=>{if(e.target.closest('[data-act="close"]'))closeStory();});
