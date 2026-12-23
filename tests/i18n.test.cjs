@@ -1,0 +1,92 @@
+/* Run with Node 18+ and playwright: node --test tests/i18n.test.cjs
+   Optional: CHROMIUM_PATH=/path/to/chromium, or use installed Playwright Chromium. */
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const URL=pathToFileURL(path.resolve(__dirname,'../index.html')).href;
+const old={old:{label:'Jouer',pseudo:'Réglages',position:{map:'lab',x:8.5,z:6.5,dir:0},seconds:120,createdAt:'2026-01-01T00:00:00.000Z',updatedAt:'2026-01-02T00:00:00.000Z'}};
+async function browserRun(fn){
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
+ try{await fn(browser);}finally{await browser.close();}
+}
+async function waitText(page,selector,value){await page.waitForFunction(([selector,value])=>document.querySelector(selector)?.textContent===value,[selector,value]);}
+const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('feedeemon.exploration.v2')));
+test('language selection, persistence, original save, geometry, dialogue and creation',async()=>browserRun(async browser=>{
+ const page=await browser.newPage({viewport:{width:1000,height:800}});
+ const errors=[];page.on('pageerror',error=>errors.push(String(error)));
+ await page.addInitScript(meta=>{if(location.protocol==='file:'&&!localStorage.getItem('feedeemon.exploration.v2'))localStorage.setItem('feedeemon.exploration.v2',JSON.stringify(meta));},old);
+ await page.goto(URL+'?local');
+ await page.waitForSelector('#titleScreen[data-page=language]');
+ const before=await page.evaluate(()=>JSON.stringify({faces:World.faces,obstacles:World.obstacles}));
+ assert.deepEqual(await saved(page),old);
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.waitForSelector('#titleScreen[data-page=home]');
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ assert.equal(await page.getByRole('button',{name:'Play',exact:true}).count(),1);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('feedeemon.language.v1')),'en');
+ const changed=await page.evaluate(()=>({faces:JSON.stringify(World.faces),obstacles:JSON.stringify(World.obstacles)}));
+ assert.notEqual(changed.faces,JSON.stringify(JSON.parse(before).faces));
+ assert.equal(changed.obstacles,JSON.stringify(JSON.parse(before).obstacles));
+ assert.deepEqual(await saved(page),old);
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Français',exact:true}).click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+ assert.equal(await page.evaluate(()=>JSON.stringify({faces:World.faces,obstacles:World.obstacles})),before);
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.getByRole('button',{name:'Back',exact:true}).click();
+ await page.reload();await page.waitForSelector('#titleScreen[data-page=home]');
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ await page.getByRole('button',{name:'Play',exact:true}).click();
+ assert.equal(await page.locator('.save-card').first().locator('h2').textContent(),'Jouer');
+ assert.equal(await page.locator('.save-card').first().locator('.save-details strong').textContent(),'Réglages');
+ assert.match(await page.locator('.save-card').first().textContent(),/Laboratory/);
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.waitForFunction(()=>window.__rpg.world.id==='lab');
+ await waitText(page,'#goal','Talk to the scientist');
+ assert.equal(await page.evaluate(()=>window.__rpg.player.x),8.5);
+ assert.equal(await page.evaluate(()=>window.__rpg.player.z),6.5);
+ await page.locator('#interact').click();
+ await waitText(page,'#storypanel h2','Welcome to the laboratory');
+ await page.getByRole('button',{name:'Close',exact:true}).click();
+ await page.locator('#help').click();
+ await page.locator('#gameLanguage [data-language=fr]').click();
+ await waitText(page,'#goal','Parle au scientifique');
+ assert.equal(await page.evaluate(()=>window.__rpg.world.id),'lab');
+ assert.equal(await page.evaluate(()=>window.__rpg.player.z),6.5);
+ await page.locator('#close').click();
+ const m=(await saved(page)).old;
+ assert.deepEqual(m.position,old.old.position);assert.equal(m.label,old.old.label);assert.equal(m.pseudo,old.old.pseudo);
+ await page.locator('#homeReturn').click();
+ await page.getByRole('button',{name:'Réglages',exact:true}).click();
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.getByRole('button',{name:'Back',exact:true}).click();
+ await page.getByRole('button',{name:'Play',exact:true}).click();
+ await page.locator('.save-card.empty .save-play').first().click();
+ await page.getByRole('button',{name:'Start adventure',exact:true}).click();
+ assert.match(await page.locator('[role=alert]').textContent(),/save name must contain/);
+ await page.getByRole('textbox').nth(0).fill('Épopée');
+ await page.getByRole('textbox').nth(1).fill('Benjy');
+ await page.getByRole('button',{name:'Start adventure',exact:true}).click();
+ await page.waitForFunction(()=>window.__rpg.world.id==='bedroom');
+ assert.equal(Object.keys(await saved(page)).length,2);
+ assert.equal(Object.values(await saved(page)).find(x=>x.pseudo==='Benjy').label,'Épopée');
+ assert.deepEqual(errors,[]);
+}));
+test('mobile layout, default rendering and language preference without storage',async()=>browserRun(async browser=>{
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',error=>errors.push(String(error)));
+ await page.addInitScript(()=>{Storage.prototype.getItem=()=>{throw new Error('test storage blocked')};Storage.prototype.setItem=()=>{throw new Error('test storage blocked')};});
+ await page.goto(URL);
+ await page.waitForSelector('#titleScreen[data-page=language]');
+ const choose=page.getByRole('button',{name:'English',exact:true});
+ const box=await choose.boundingBox();assert.ok(box&&box.x>=0&&box.x+box.width<=390&&box.height>=44);
+ await choose.click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Français',exact:true}).click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+ assert.ok(await page.evaluate(()=>['three','local'].includes(window.__rpg.engine)));
+ assert.deepEqual(errors,[]);
+}));

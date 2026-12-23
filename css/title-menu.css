@@ -33,3 +33,6 @@ body[data-title] :is(.hud,.mapbox,.bottom,#objective,#touch,#doorhint,#interact)
 body[data-title] #game{touch-action:pan-y}
 
 #titleScreen .new-adventure-form{display:grid;gap:12px;margin:12px 0 16px}#titleScreen .profile-field{display:grid;gap:6px;margin:0;font-weight:700}#titleScreen input[type=text]{min-width:0;width:100%;padding:11px 12px;border:1px solid #a9bea4;border-radius:8px;background:#152b23;color:#fff9e6;font:inherit;user-select:text;touch-action:manipulation}#titleScreen .new-adventure-form .title-error:empty{display:none}#titleScreen .new-adventure-form .title-error{margin:0}
+
+/* Language choices in the title menu and during exploration. */
+.language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}.language-options button{min-width:0;min-height:44px}.language-options button[aria-pressed=true]{outline:2px solid #e8bc78;outline-offset:2px}dialog .language-options button{width:100%}dialog #close{margin-top:5px}dialog h3{margin:12px 0 4px}#titleScreen .language-panel{text-align:center}
