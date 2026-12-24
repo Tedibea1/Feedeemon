@@ -10,6 +10,9 @@ window.createFeedeemonTitle=function({preview,enter,position,clearInput,leave}){
  if(raw===null)localStorage.setItem(KEY,JSON.stringify(meta));}catch(_){}
  const startPos={map:'bedroom',x:4.1,z:4.4,dir:0},labels={bedroom:'Ta chambre',living:'Ta maison',village:'Val des Échos',lab:'Laboratoire',hospital:'Hôpital',shop:'Boutique'};
  const byId=id=>Object.hasOwn(meta,id)?meta[id]:null;
+ const characters=window.FeedeemonCharacters;
+ function getStarter(){const s=activeId&&byId(activeId)?.starter;return characters.validStarter(s)?{...s}:null;}
+ function chooseStarter(id){if(page||!activeId||!characters.get(id)||getStarter())return false;const old=byId(activeId);if(!old)return false;meta[activeId]={...old,starter:characters.createStarter(id),position:position(),seconds:Math.floor(elapsed),updatedAt:new Date().toISOString()};if(persist())return true;meta[activeId]=old;return false;}
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(meta));return true;}catch(_){return false;}}
  function clock(){const n=performance.now();if(activeId&&!page&&!document.hidden)elapsed+=Math.min(10,Math.max(0,(n-stamp)/1000));stamp=n;}
  function save(){clock();if(!activeId||page)return;meta[activeId]={...byId(activeId),position:position(),seconds:Math.floor(elapsed),updatedAt:new Date().toISOString()};persist();}
@@ -36,7 +39,7 @@ window.createFeedeemonTitle=function({preview,enter,position,clearInput,leave}){
   if(page==='saves'){layout.append(el('h1','',t('Choisis ton aventure')),el('p','',t('Chaque sauvegarde possède sa propre progression.')));const saved=Object.entries(meta).map(([id,m])=>({id,label:m.label||t('Nouvelle aventure'),pseudo:m.pseudo||'',updatedAt:m.updatedAt||''}));
    const entries=saved.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))),grid=el('div','save-grid');layout.append(grid);
    for(let i=0;i<Math.max(3,entries.length+1);i++){const e=entries[i],card=el('article','save-card'+(e?'':' empty'));grid.append(card);card.append(el('h2','',e?e.label:t('Voyage')+' '+(i+1)));
-    if(e){const m=byId(e.id),details=el('div','save-details'),info=el('div');info.append(el('strong','',e.pseudo||t('Profil à compléter')),el('small','',t('Exploration')));details.append(info);card.append(details,el('small','',t(labels[m?.position?.map]||'Lieu non enregistré')+' · '+time(m?.seconds)));const del=btn('×',()=>remove(e),'danger save-delete');del.setAttribute('aria-label',t('Supprimer {label}',{label:e.label}));card.append(del);card.append(btn('Continuer',()=>resume(e.id),'primary save-play'));
+    if(e){const m=byId(e.id),details=el('div','save-details'),info=el('div');info.append(el('strong','',e.pseudo||t('Profil à compléter')),el('small','',characters.validStarter(m.starter)?characters.get(m.starter.characterId).name+' · '+t('Niveau {level}',{level:m.starter.level}):t('Exploration')));details.append(info);card.append(details,el('small','',t(labels[m?.position?.map]||'Lieu non enregistré')+' · '+time(m?.seconds)));const del=btn('×',()=>remove(e),'danger save-delete');del.setAttribute('aria-label',t('Supprimer {label}',{label:e.label}));card.append(del);card.append(btn('Continuer',()=>resume(e.id),'primary save-play'));
     }else{card.append(el('p','',t('Nouvelle aventure · Slot vide')));const go=btn('Jouer',()=>create(i+1),'save-play');go.disabled=working;card.append(go);}}
    if(error)layout.append(el('div','title-error',t(error)));layout.append(btn('Retour',()=>show('home')));return;}
   const panel=el('div','title-panel');layout.append(panel);
@@ -51,7 +54,7 @@ window.createFeedeemonTitle=function({preview,enter,position,clearInput,leave}){
    panel.append(form,btn('Retour',()=>{pendingProfile=null;show('saves');}));return;
   }
   if(page==='settings'){panel.append(el('h1','',t('Réglages')),el('p','',t('Commandes disponibles : clavier ZQSD / WASD ou flèches, joystick tactile et manette.')),el('p','',t('Les réglages audio seront disponibles lorsque le son sera intégré à l’exploration.')),el('h2','',t('Langue')),languageButtons(value=>{i18n.set(value);focusFirst();}));
-  }else panel.append(el('h1','',t('Crédits')),el('p','',t('Feedeemon — un projet de Tedibea1, développé avec Edith.')),el('p','',t('Exploration 3D : Three.js (MIT).')));
+  }else{panel.append(el('h1','',t('Crédits')),el('p','',t('Feedeemon — un projet de Tedibea1, développé avec Edith.')),el('p','',t('Exploration 3D : Three.js (MIT).')));const c=characters.get('lena'),credit=el('p','',c.name+' — '+t('Créé par')+' '),link=el('a','artist-credit',c.artist);link.href=c.artistUrl;link.target='_blank';link.rel='noopener noreferrer';credit.append(link);panel.append(credit);}
   panel.append(btn('Retour',()=>show('home')));
  }
  function languageButtons(onChoose){const group=el('div','language-options');for(const [value,name] of [['fr','Français'],['en','English']]){const e=btn(name,()=>onChoose(value));e.dataset.language=value;e.setAttribute('lang',value);e.setAttribute('aria-pressed',String(i18n.language===value));group.append(e);}return group;}
@@ -60,5 +63,5 @@ window.createFeedeemonTitle=function({preview,enter,position,clearInput,leave}){
  window.addEventListener('keydown',e=>{if(!page)return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyZ','KeyQ','KeyS','KeyD','KeyE','Space','Escape','KeyX'].includes(e.code)){if(e.target?.matches('input[type=text]')&&e.code!=='Escape'){e.stopImmediatePropagation();return;}if(e.target?.matches('input')&&e.code.startsWith('Arrow')){e.stopImmediatePropagation();return;}e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(['Escape','KeyX'].includes(e.code)){if(page==='create'){pendingProfile=null;show('saves');}else if(page!=='home'&&page!=='language')show('home');}else if(['KeyE','Space'].includes(e.code)){if(document.activeElement?.closest('#titleScreen'))document.activeElement.click();}else move(['ArrowLeft','ArrowUp','KeyQ','KeyZ'].includes(e.code)?-1:1);}},true);
  window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{save();stamp=performance.now();});setInterval(()=>{if(!page)save();},5000);
  i18n.onChange(()=>{root.setAttribute('aria-label',t('Menu principal Feedeemon'));if(page==='settings')render();});
- preview();show(i18n.chosen?'home':'language');return {get active(){return !!page;},tick,save,home(){if(page||!leave())return;save();activeId=null;elapsed=0;preview();show('home');}};
+ preview();show(i18n.chosen?'home':'language');return {get active(){return !!page;},tick,save,getStarter,chooseStarter,home(){if(page||!leave())return;save();activeId=null;elapsed=0;preview();show('home');}};
 };

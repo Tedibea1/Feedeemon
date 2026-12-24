@@ -86,7 +86,21 @@
   "Marchand": "Shopkeeper",
   "Bienvenue à la boutique": "Welcome to the shop",
   "Fais le tour de nos rayons ! Les achats seront disponibles prochainement.": "Feel free to browse our shelves! You'll be able to shop here soon.",
-  "Fermer": "Close"
+  "Fermer": "Close",
+  "Choisis ton premier Feedeemon": "Choose your first Feedeemon",
+  "Léna est dans ton équipe !": "Léna has joined your team!",
+  "Créé par": "Created by",
+  "Niveau {level}": "Level {level}",
+  "PV": "HP",
+  "Force": "Strength",
+  "Rapidité": "Speed",
+  "Constitution": "Constitution",
+  "Remplissage": "Overfill",
+  "Léna remplit l’estomac de son adversaire, dont l’énergie diminue progressivement sous l’effet de la digestion.": "Léna fills her opponent’s stomach, gradually draining their energy as they digest.",
+  "Force ×0,5 · −3 énergie/s pendant 4 tours": "Strength ×0.5 · −3 energy/s for 4 turns",
+  "Starter de test · Les combats seront disponibles prochainement.": "Test starter · Battles will be available soon.",
+  "Choisir Léna": "Choose Léna",
+  "La sélection n’a pas pu être sauvegardée.": "Your choice could not be saved."
 };
   let lang='fr', chosen=false;
   try { const saved=localStorage.getItem(KEY); if(saved==='fr'||saved==='en'){lang=saved;chosen=true;} } catch (_) {}
