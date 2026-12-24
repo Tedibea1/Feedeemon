@@ -51,7 +51,7 @@ test('choix au laboratoire, sauvegarde isolée, reprise et crédits en FR/EN',()
  for(const lang of ['fr','en']){
   const h=harness(lang,initial);h.resume();
   assert.equal(h.menu.getStarter(),null);
-  const card=h.render();assert.equal(card.find(e=>e.tagName==='img').src,'assets/characters/lena.webp');
+  const card=h.render();assert.equal(card.find(e=>e.tagName==='img').src,'assets/characters/lena-square.jpeg');
   assert.equal(card.find(e=>e.tagName==='a').href,c.get('lena').artistUrl);
   assert.deepEqual(card.filter(e=>e.tagName==='dd').map(e=>e.textContent),[96,12,6,18]);
   assert.equal(card.find(e=>e.className==='starter-type').textContent,lang==='fr'?'Stuffing · Tank · Niveau 1':'Stuffing · Tank · Level 1');

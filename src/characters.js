@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const lena=Object.freeze({
-  id:'lena',name:'Léna',type:'Stuffing',role:'Tank',image:'assets/characters/lena.webp',
+  id:'lena',name:'Léna',type:'Stuffing',role:'Tank',image:'assets/characters/lena-square.jpeg',
   artist:'EL_Tritri',artistUrl:'https://www.deviantart.com/bigtree-art/art/Lena-57-to-112-1188574830',
   base:Object.freeze({force:20,rapidite:10,constitution:30,maxHp:160}),
   skill:Object.freeze({id:'overfill',name:'Remplissage',power:0.5,energyDrainPerSecond:3,durationTurns:4,refreshable:true,stackable:false,
